@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M8 – Rapina ed Emergenze: Cosa Fai?</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#b71c1c,#c62828,#d32f2f);min-height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.container{background:#fff;width:800px;height:550px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.header{background:linear-gradient(135deg,#7f0000,#b71c1c);color:#fff;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.header h1{font-size:15px;font-weight:700}.header p{font-size:11px;opacity:.8;margin-top:1px}
+button{padding:7px 13px;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s}
+.btn-white{background:#fff;color:#7f0000}.btn-white:hover{background:#ffebee}
+.btn-outline{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}.btn-outline:hover{background:rgba(255,255,255,.25)}
+.btn-group{display:flex;gap:8px}
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.hidden{display:none!important}
+.instr{padding:18px 24px;overflow-y:auto;flex:1}
+.instr h2{color:#7f0000;font-size:16px;margin-bottom:10px}
+.instr p,.instr li{font-size:13px;line-height:1.6;color:#444;margin-bottom:5px}
+.instr ul{margin-left:18px;margin-bottom:10px}
+.how-grid{display:flex;gap:10px;margin:10px 0}
+.how-step{flex:1;background:#ffebee;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#7f0000;font-weight:600;line-height:1.5}
+.how-step .num{font-size:22px;display:block;margin-bottom:4px}
+.start-btn{background:linear-gradient(135deg,#7f0000,#b71c1c);color:#fff;padding:11px 32px;font-size:14px;border-radius:8px;display:block;margin:14px auto 0;cursor:pointer;border:none;font-weight:600}
+.start-btn:hover{transform:translateY(-2px)}
+.game-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:12px 16px;gap:10px}
+.progress-row{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.prog-bar{flex:1;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#7f0000,#ef5350);border-radius:3px;transition:width .4s}
+.prog-label{font-size:12px;color:#555;font-weight:600}
+.score-badge{background:#b71c1c;color:#fff;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:700}
+.scenario-box{background:#ffebee;border-left:4px solid #b71c1c;border-radius:8px;padding:12px 14px;flex-shrink:0}
+.scenario-label{font-size:10px;font-weight:700;color:#b71c1c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.scenario-text{font-size:13px;color:#333;line-height:1.6}
+.contesto-tag{display:inline-block;background:#b71c1c;color:#fff;border-radius:4px;padding:1px 8px;font-size:10px;font-weight:700;margin-bottom:5px}
+.question-text{font-size:14px;font-weight:700;color:#7f0000;flex-shrink:0}
+.options-grid{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-y:auto}
+.option-btn{background:#fff;border:2px solid #ffcdd2;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:12px;color:#333;line-height:1.4;text-align:left;transition:all .2s;font-family:'Segoe UI',sans-serif;font-weight:500}
+.option-btn:hover:not(:disabled){border-color:#b71c1c;background:#ffebee;transform:translateX(4px)}
+.option-btn.correct{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;font-weight:700}
+.option-btn.wrong{border-color:#c62828;background:#ffebee;color:#b71c1c}
+.option-btn.reveal{border-color:#2e7d32;background:#e8f5e9;opacity:.7}
+.option-btn:disabled{cursor:not-allowed}
+.feedback-box{background:#e3f2fd;border-left:3px solid #1565c0;border-radius:6px;padding:9px 12px;font-size:12px;color:#0d47a1;line-height:1.5;flex-shrink:0;display:none}
+.feedback-box.show{display:block}
+.next-btn{align-self:flex-end;background:linear-gradient(135deg,#7f0000,#b71c1c);color:#fff;padding:8px 22px;font-size:12px;border-radius:7px;display:none;flex-shrink:0;cursor:pointer;border:none;font-weight:600}
+.next-btn.show{display:block}
+.result-page{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.result-box{text-align:center;max-width:480px}
+.result-icon{font-size:55px;margin-bottom:12px}
+.result-box h2{font-size:22px;font-weight:700;color:#7f0000;margin-bottom:8px}
+.result-box p{font-size:13px;color:#555;line-height:1.6;margin-bottom:15px}
+.result-score{background:#ffebee;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;color:#7f0000;margin-bottom:15px;display:inline-block}
+.result-btns{display:flex;gap:10px;justify-content:center}
+.btn-prim{background:linear-gradient(135deg,#7f0000,#b71c1c);color:#fff;padding:10px 24px;font-size:13px;border-radius:8px;cursor:pointer;border:none;font-weight:600}
+.btn-sec{background:#78909c;color:#fff;padding:10px 24px;font-size:13px;border-radius:8px;cursor:pointer;border:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>🚨 Rapina ed Emergenze: Cosa Fai?</h1>
+      <p>Modulo 8 – Rischio rapina e gestione delle emergenze</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="resetGame()">🔄 Ricomincia</button>
+      <button class="btn-white" onclick="window.close()">✕ Esci</button>
+    </div>
+  </div>
+  <div class="content">
+    <div id="instrPage" class="instr">
+      <h2>🎯 Come funziona</h2>
+      <p>Ti vengono presentate <strong>6 situazioni critiche</strong>: rapina in corso, comportamento dopo la rapina, emergenze incendio e gas. Per ogni situazione scegli il comportamento corretto.</p>
+      <div class="how-grid">
+        <div class="how-step"><span class="num">📖</span>Leggi la situazione con attenzione</div>
+        <div class="how-step"><span class="num">👆</span>Scegli tra le 3 opzioni quella corretta</div>
+        <div class="how-step"><span class="num">💡</span>Leggi il feedback e vai avanti</div>
+      </div>
+      <ul>
+        <li>In situazioni di emergenza il comportamento corretto va applicato senza esitare</li>
+        <li>La risposta sbagliata può avere conseguenze gravi per sé e per i colleghi</li>
+      </ul>
+      <button class="start-btn" onclick="startGame()">▶ Inizia</button>
+    </div>
+    <div id="gamePage" class="game-wrap hidden">
+      <div class="progress-row">
+        <span class="score-badge">Situazione <span id="curNum">1</span>/6</span>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        <span class="prog-label">Corrette: <span id="scoreNum">0</span></span>
+      </div>
+      <div class="scenario-box">
+        <div class="contesto-tag" id="contestoTag"></div>
+        <div class="scenario-label">📍 Situazione</div>
+        <div class="scenario-text" id="scenarioText"></div>
+      </div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextScenario()">Situazione successiva →</button>
+    </div>
+    <div id="resultPage" class="result-page hidden">
+      <div class="result-box">
+        <div class="result-icon" id="resultIcon"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <div class="result-score" id="resultScore"></div>
+        <div class="result-btns">
+          <button class="btn-prim" onclick="resetGame()">🔄 Rigioca</button>
+          <button class="btn-sec" onclick="window.close()">Torna al corso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const SCENARIOS=[
+  {
+    contesto:'🚨 Rapina in corso',
+    scenario:'Un uomo armato si avvicina alla tua cassa e ti chiede di aprire il cassetto e consegnare i soldi.',
+    question:'Cosa fai?',
+    options:[
+      {text:'Apri subito il cassetto con movimenti lenti, tieni le mani visibili e avvisi verbalmente ogni azione', correct:true},
+      {text:'Cerchi di guadagnare tempo fingendo che il cassetto sia bloccato', correct:false},
+      {text:'Premi il pulsante antirapina silenzioso prima di aprire il cassetto', correct:false}
+    ],
+    feedback:'La regola è assoluta: aprire subito, senza esitare. Guadagnare tempo aumenta la tensione. Il pulsante antirapina si preme solo dopo che i rapinatori sono usciti, mai durante la rapina.'
+  },
+  {
+    contesto:'🚨 Durante la rapina',
+    scenario:'Sei alla cassa durante una rapina. Un collega in fondo al negozio non sa cosa sta succedendo e si sta avvicinando.',
+    question:'Come ti comporti?',
+    options:[
+      {text:'Lo chiami ad alta voce per avvisarlo di stare lontano', correct:false},
+      {text:'Non fai nulla: richiamare l\'attenzione aumenta il rischio per tutti', correct:true},
+      {text:'Gli fai un segnale con la mano per fermarlo', correct:false}
+    ],
+    feedback:'Non si richiama l\'attenzione di colleghi durante una rapina: potrebbero avvicinarsi mettendosi in pericolo. Qualsiasi movimento o segnale può essere interpretato come una minaccia dal rapinatore.'
+  },
+  {
+    contesto:'📞 Dopo la rapina',
+    scenario:'I rapinatori sono appena usciti. Sei solo in negozio con alcuni clienti ancora presenti.',
+    question:'Qual è la sequenza corretta?',
+    options:[
+      {text:'Prima raccogli il denaro caduto, poi chiami il 112', correct:false},
+      {text:'Premi il pulsante antirapina, avvisi il responsabile, chiami il 112 e non tocchi nulla', correct:true},
+      {text:'Esci dal negozio per vedere in che direzione sono fuggiti i rapinatori', correct:false}
+    ],
+    feedback:'Dopo la rapina: pulsante antirapina, responsabile, 112. Non si tocca nulla: la scena è un luogo del crimine. Non si esce per seguire i rapinatori: è pericoloso e inutile.'
+  },
+  {
+    contesto:'🔥 Emergenza incendio',
+    scenario:'Scatta l\'allarme antincendio mentre sei al secondo piano del centro commerciale. L\'ascensore è disponibile.',
+    question:'Come evacui?',
+    options:[
+      {text:'Usi le scale di emergenza, non corri, ti mantieni vicino al muro', correct:true},
+      {text:'Prendi l\'ascensore per uscire più velocemente', correct:false},
+      {text:'Aspetti che arrivi qualcuno a dirti cosa fare prima di muoverti', correct:false}
+    ],
+    feedback:'In caso di incendio l\'ascensore non si usa mai: può bloccarsi o surriscaldarsi. Le scale di emergenza sono l\'unico percorso sicuro. Non si aspetta nessuno: se l\'allarme suona senza preavviso si evacua subito.'
+  },
+  {
+    contesto:'💨 Perdita di gas',
+    scenario:'In magazzino senti un odore forte di gas. La luce del locale è spenta.',
+    question:'Come ti comporti?',
+    options:[
+      {text:'Accendi la luce per vedere meglio da dove viene la perdita', correct:false},
+      {text:'Cerchi la fonte della perdita per tappare il tubo', correct:false},
+      {text:'Non accendi nulla, esci subito e avvisi il responsabile dall\'esterno', correct:true}
+    ],
+    feedback:'In presenza di gas non si accende nulla e non si creano scintille di nessun tipo. Si esce immediatamente e si avvisa il responsabile dall\'esterno. Non si cerca la fonte e non si tenta di fermare la perdita da soli.'
+  },
+  {
+    contesto:'😰 Dopo la rapina – supporto al collega',
+    scenario:'Dopo una rapina un collega dice di stare bene e vuole tornare subito al lavoro, ma trema visibilmente.',
+    question:'Come ti comporti?',
+    options:[
+      {text:'Lo lasci fare: se dice di stare bene probabilmente è così', correct:false},
+      {text:'Lo rispetti: ognuno reagisce a modo suo', correct:false},
+      {text:'Informi il responsabile e ti assicuri che venga attivato il supporto aziendale', correct:true}
+    ],
+    feedback:'Il tremore visibile è un segnale fisico di shock, indipendentemente da quello che il collega dice. La minimizzazione è una reazione frequente dopo eventi traumatici. Il responsabile va sempre informato per attivare il supporto previsto dall\'azienda.'
+  }
+];
+let cur=0,score=0;
+function startGame(){cur=0;score=0;document.getElementById('scoreNum').textContent='0';loadScenario();showPage('gamePage');}
+function loadScenario(){
+  if(cur>=SCENARIOS.length){endGame();return;}
+  const s=SCENARIOS[cur];
+  document.getElementById('curNum').textContent=cur+1;
+  document.getElementById('progFill').style.width=((cur/SCENARIOS.length)*100)+'%';
+  document.getElementById('contestoTag').textContent=s.contesto;
+  document.getElementById('scenarioText').textContent=s.scenario;
+  document.getElementById('questionText').textContent=s.question;
+  document.getElementById('feedbackBox').className='feedback-box';
+  document.getElementById('nextBtn').className='next-btn';
+  const grid=document.getElementById('optionsGrid');grid.innerHTML='';
+  s.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.textContent=(i===0?'A) ':i===1?'B) ':'C) ')+opt.text;
+    btn.onclick=()=>answer(opt.correct,btn,s);grid.appendChild(btn);
+  });
+}
+function answer(correct,el,s){
+  document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+  if(correct){score++;document.getElementById('scoreNum').textContent=score;el.classList.add('correct');}
+  else{
+    el.classList.add('wrong');
+    document.querySelectorAll('.option-btn').forEach(b=>{
+      const idx=['A) ','B) ','C) '].findIndex(p=>b.textContent.startsWith(p));
+      if(idx>=0&&s.options[idx]&&s.options[idx].correct)b.classList.add('reveal');
+    });
+  }
+  const fb=document.getElementById('feedbackBox');
+  fb.innerHTML='<b>'+(correct?'✓ Corretto!':'✗ Non corretto.')+'</b> '+s.feedback;
+  fb.classList.add('show');document.getElementById('nextBtn').classList.add('show');
+}
+function nextScenario(){cur++;loadScenario();}
+function endGame(){
+  const pct=Math.round((score/SCENARIOS.length)*100);
+  document.getElementById('resultIcon').textContent=pct>=80?'🎉':pct>=50?'👍':'💪';
+  document.getElementById('resultTitle').textContent=pct>=80?'Preparato alle emergenze!':pct>=50?'Buona base!':'Riprova!';
+  document.getElementById('resultText').textContent='In una rapina: aprire subito, mani visibili, nessun movimento brusco, pulsante antirapina solo dopo. In caso di incendio: scale, non ascensore, evacua subito. In caso di gas: nessuna scintilla, esci, avvisa dall\'esterno.';
+  document.getElementById('resultScore').textContent='Risposte corrette: '+score+'/'+SCENARIOS.length;
+  showPage('resultPage');
+}
+function resetGame(){showPage('instrPage');}
+function showPage(id){['instrPage','gamePage','resultPage'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+</script>
+</body>
+</html>
